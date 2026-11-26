@@ -24,36 +24,167 @@ get_header();
         </dl>
       </div>
 
-      <aside class="specsheet reveal" style="--d:.3s" aria-label="Exemplo de ficha técnica">
-        <div class="specsheet__head"><span>Ficha técnica · EMT</span><span class="specsheet__badge">EM ESTOQUE</span></div>
-        <svg class="specsheet__drawing" viewBox="0 0 260 220" role="img" aria-label="Desenho técnico de esfera com cota de diâmetro">
-          <defs>
-            <radialGradient id="sph" cx="35%" cy="30%" r="75%">
-              <stop offset="0" stop-color="#ffffff"/>
-              <stop offset=".25" stop-color="#cfd5d1"/>
-              <stop offset=".6" stop-color="#6b756f"/>
-              <stop offset="1" stop-color="#1a211d"/>
-            </radialGradient>
-          </defs>
-          <line class="axis" x1="130" y1="10" x2="130" y2="180"/>
-          <line class="axis" x1="20" y1="95" x2="240" y2="95"/>
-          <circle cx="130" cy="95" r="72" fill="url(#sph)"/>
-          <circle class="dim draw" cx="130" cy="95" r="72"/>
-          <line class="dim" x1="58" y1="175" x2="58" y2="200"/>
-          <line class="dim" x1="202" y1="175" x2="202" y2="200"/>
-          <line class="dim draw" x1="58" y1="192" x2="202" y2="192"/>
-          <path class="dim" d="M66 188l-8 4 8 4M194 188l8 4-8 4"/>
-          <rect x="88" y="183" width="84" height="16" fill="#121815"/>
-          <text class="dim-text" x="130" y="195" text-anchor="middle">Ø 6,350 mm</text>
-        </svg>
-        <dl>
-          <dt>Material</dt><dd>AISI 52100</dd>
-          <dt>Grau</dt><dd>G10</dd>
-          <dt>Esfericidade</dt><dd>≤ 0,25 µm</dd>
-          <dt>Dureza</dt><dd>57–66 HRC</dd>
-          <dt>Equivalência</dt><dd>1/4"</dd>
+      <!-- ===== SPHERE EXPLORER (Buscador interativo) ===== -->
+      <aside class="sphx reveal" style="--d:.3s" aria-label="Explorador de esferas interativo" id="sphx">
+        <div class="sphx__head">
+          <span class="sphx__label">Buscador de Esfera Emtecorp</span>
+          <span class="sphx__badge" id="sphx-badge">EM ESTOQUE</span>
+        </div>
+        <div class="sphx__types" role="tablist" aria-label="Tipo de esfera" id="sphx-tabs">
+          <button class="sphx__type is-active" role="tab" aria-selected="true"  data-type="cromo"      title="Aço Cromo">Cromo</button>
+          <button class="sphx__type" role="tab" aria-selected="false" data-type="inox304"   title="Inox 304">Inox 304</button>
+          <button class="sphx__type" role="tab" aria-selected="false" data-type="inox316"   title="Inox 316">Inox 316</button>
+          <button class="sphx__type" role="tab" aria-selected="false" data-type="inox440"   title="Inox 440C">Inox 440</button>
+          <button class="sphx__type" role="tab" aria-selected="false" data-type="carbono"   title="Aço Carbono">Carbono</button>
+          <button class="sphx__type" role="tab" aria-selected="false" data-type="forjado"   title="Aço Forjado">Forjado</button>
+          <button class="sphx__type" role="tab" aria-selected="false" data-type="tungstenio" title="Tungstênio">Tungstênio</button>
+          <button class="sphx__type" role="tab" aria-selected="false" data-type="plastico"  title="Plástico / POM">Plástico</button>
+        </div>
+        <div class="sphx__stage">
+          <svg class="sphx__svg" viewBox="0 0 260 220" role="img" aria-label="Esfera técnica animada" id="sphx-svg">
+            <defs>
+              <radialGradient id="sphx-grad" cx="35%" cy="28%" r="72%">
+                <stop offset="0"   id="sg0" stop-color="#ffffff"/>
+                <stop offset=".22" id="sg1" stop-color="#d4d9d6"/>
+                <stop offset=".58" id="sg2" stop-color="#6b756f"/>
+                <stop offset="1"   id="sg3" stop-color="#1a211d"/>
+              </radialGradient>
+              <clipPath id="sphx-clip"><circle id="sphx-clip-circle" cx="130" cy="95" r="72"/></clipPath>
+            </defs>
+            <line class="sphx-axis" x1="130" y1="8"  x2="130" y2="178"/>
+            <line class="sphx-axis" x1="18"  y1="95" x2="242" y2="95"/>
+            <circle cx="130" cy="95" r="72" id="sphx-fill" fill="url(#sphx-grad)"/>
+            <image id="sphx-img" href="" x="58" y="23" width="144" height="144" clip-path="url(#sphx-clip)" preserveAspectRatio="xMidYMid slice" style="display:none"/>
+            <circle class="sphx-dim sphx-draw" cx="130" cy="95" r="72" id="sphx-ring"/>
+            <line class="sphx-dim" x1="58"  y1="175" x2="58"  y2="202"/>
+            <line class="sphx-dim" x1="202" y1="175" x2="202" y2="202"/>
+            <line class="sphx-dim sphx-draw" x1="58" y1="193" x2="202" y2="193"/>
+            <path class="sphx-dim" d="M66 189l-8 4 8 4M194 189l8 4-8 4"/>
+            <rect x="84" y="184" width="92" height="16" fill="#0d1410" rx="2"/>
+            <text class="sphx-dim-text" x="130" y="196" text-anchor="middle" id="sphx-diam-label">Ø 6,350 mm</text>
+          </svg>
+        </div>
+        <div class="sphx__slider-wrap">
+          <button class="sphx__arrow" id="sphx-prev" aria-label="Diminuir diâmetro">&#8249;</button>
+          <span class="sphx__slider-min">1 mm</span>
+          <input class="sphx__slider" type="range" min="1" max="127" step="0.5" value="6.35"
+                 id="sphx-slider" aria-label="Diâmetro da esfera em milímetros">
+          <span class="sphx__slider-max">127 mm</span>
+          <button class="sphx__arrow" id="sphx-next" aria-label="Aumentar diâmetro">&#8250;</button>
+        </div>
+        <p class="sphx__diam-hint" id="sphx-hint">Arraste para escolher o diâmetro</p>
+        <dl class="sphx__specs" id="sphx-specs">
+          <dt>Material</dt>  <dd id="sp-mat">AISI 52100</dd>
+          <dt>Grau</dt>      <dd id="sp-grau">G10 → G1000</dd>
+          <dt>Dureza</dt>    <dd id="sp-dur">57–66 HRC</dd>
+          <dt>Diâmetro</dt>  <dd id="sp-diam">6,35 mm · 1/4"</dd>
         </dl>
-        <div class="specsheet__foot"><span class="statusbar__dot" aria-hidden="true"></span>Disponível para envio imediato hoje</div>
+        <div class="sphx__apps" id="sphx-apps">
+          <span class="sphx__apps-label">Aplicações:</span>
+          <div class="sphx__chips" id="sphx-chips"></div>
+        </div>
+        <div class="sphx__search-wrap">
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="6.5" cy="6.5" r="5" stroke="currentColor" stroke-width="1.5"/><line x1="10.5" y1="10.5" x2="15" y2="15" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+          <input class="sphx__search" type="search" placeholder="Buscar esfera ou aplicação…" id="sphx-search" aria-label="Buscar esfera ou aplicação">
+        </div>
+        <ul class="sphx__results" id="sphx-results" aria-live="polite"></ul>
+        <div class="sphx__foot"><span class="statusbar__dot" aria-hidden="true"></span>Estoque pronto para envio imediato hoje</div>
+
+      <?php $base = home_url('/'); ?>
+      <style>
+      :root{--sphx-accent:#3ecf6e}
+      .sphx{position:relative;border-radius:var(--radius-lg);padding:22px 24px 18px;background:linear-gradient(180deg,rgba(22,30,26,.92),rgba(10,14,12,.96));backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.08);font-family:var(--f-mono);font-size:var(--fs-xs);color:var(--steel-400);display:flex;flex-direction:column;gap:14px;box-shadow:0 24px 56px rgba(0,0,0,.55);transition:border-color .3s}
+      .sphx__head{display:flex;justify-content:space-between;align-items:center;padding-bottom:14px;border-bottom:1px dashed rgba(255,255,255,.12);letter-spacing:.1em;text-transform:uppercase}
+      .sphx__badge{color:var(--ink);background:var(--sphx-accent);padding:3px 8px;border-radius:4px;font-weight:700;letter-spacing:.06em;font-size:.65rem;transition:background .4s}
+      .sphx__types{display:flex;flex-wrap:wrap;gap:6px}
+      .sphx__type{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);color:var(--steel-400);border-radius:20px;padding:4px 11px;font-family:var(--f-mono);font-size:.65rem;letter-spacing:.08em;cursor:pointer;transition:all .22s;white-space:nowrap}
+      .sphx__type:hover{background:rgba(255,255,255,.12);color:var(--white)}
+      .sphx__type.is-active{background:var(--sphx-accent);color:var(--ink);border-color:var(--sphx-accent);font-weight:700}
+      .sphx__stage{display:flex;justify-content:center;align-items:center}
+      .sphx__svg{width:100%;max-width:240px;transition:filter .4s}
+      .sphx-axis{stroke:rgba(255,255,255,.18);stroke-dasharray:4 4}
+      .sphx-dim{stroke:var(--sphx-accent);stroke-width:1;fill:none;transition:stroke .4s}
+      .sphx-dim-text{fill:var(--sphx-accent);font-family:var(--f-mono);font-size:10px;transition:fill .4s}
+      .sphx-draw{stroke-dasharray:800;stroke-dashoffset:800;animation:sphxDraw 2s .3s ease forwards}
+      @keyframes sphxDraw{to{stroke-dashoffset:0}}
+      #sphx-fill,#sphx-ring,#sphx-clip-circle{transition:r .25s ease,cx .25s ease,cy .25s ease}
+      #sphx-img{transition:x .25s ease,y .25s ease,width .25s ease,height .25s ease}
+      .sphx__slider-wrap{display:flex;align-items:center;gap:10px}
+      .sphx__arrow{flex-shrink:0;width:28px;height:28px;border-radius:50%;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.15);color:var(--sphx-accent);font-size:1.2rem;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background .15s,transform .1s;padding:0}
+      .sphx__arrow:hover{background:rgba(62,207,110,.18);border-color:var(--sphx-accent)}
+      .sphx__arrow:active{transform:scale(.88)}
+      .sphx__arrow:disabled{opacity:.3;cursor:not-allowed}
+      .sphx__slider-min,.sphx__slider-max{font-size:.62rem;color:var(--steel-500);white-space:nowrap}
+      .sphx__slider{flex:1;-webkit-appearance:none;appearance:none;height:4px;background:linear-gradient(90deg,var(--sphx-accent) var(--pct,10%),rgba(255,255,255,.12) var(--pct,10%));border-radius:2px;outline:none;cursor:pointer;transition:background .1s}
+      .sphx__slider::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:16px;border-radius:50%;background:var(--sphx-accent);border:2px solid var(--ink);box-shadow:0 0 0 3px rgba(62,207,110,.25);cursor:grab;transition:transform .15s}
+      .sphx__slider::-webkit-slider-thumb:active{cursor:grabbing;transform:scale(1.2)}
+      .sphx__slider::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:var(--sphx-accent);border:2px solid var(--ink);cursor:grab}
+      .sphx__diam-hint{font-size:.62rem;color:var(--steel-500);text-align:center;margin:-8px 0 0;letter-spacing:.06em}
+      .sphx__specs{display:grid;grid-template-columns:1fr auto;row-gap:8px;margin:0}
+      .sphx__specs dt{color:var(--steel-400)}
+      .sphx__specs dd{margin:0;color:var(--white);text-align:right;transition:color .3s}
+      .sphx__apps{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px}
+      .sphx__apps-label{font-size:.62rem;text-transform:uppercase;letter-spacing:.1em;color:var(--steel-500);white-space:nowrap}
+      .sphx__chips{display:flex;flex-wrap:wrap;gap:5px}
+      .sphx__chip{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);border-radius:12px;padding:3px 9px;font-size:.62rem;color:var(--steel-300);letter-spacing:.05em;animation:fadeChip .2s ease both}
+      @keyframes fadeChip{from{opacity:0;transform:scale(.85)}to{opacity:1;transform:scale(1)}}
+      .sphx__search-wrap{display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:8px;padding:7px 12px;transition:border-color .2s}
+      .sphx__search-wrap:focus-within{border-color:var(--sphx-accent)}
+      .sphx__search-wrap svg{color:var(--steel-400);flex-shrink:0}
+      .sphx__search{background:none;border:none;outline:none;color:var(--white);font-family:var(--f-mono);font-size:.72rem;width:100%;letter-spacing:.04em}
+      .sphx__search::placeholder{color:var(--steel-500)}
+      .sphx__results{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px;max-height:0;overflow:hidden;transition:max-height .3s ease}
+      .sphx__results.has-results{max-height:160px}
+      .sphx__result{padding:7px 10px;border-radius:6px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);cursor:pointer;transition:background .15s;font-size:.68rem;color:var(--steel-300)}
+      .sphx__result:hover,.sphx__result:focus{background:rgba(62,207,110,.12);border-color:var(--sphx-accent);color:var(--white);outline:none}
+      .sphx__result strong{color:var(--white)}
+      .sphx__foot{display:flex;align-items:center;gap:8px;padding-top:14px;border-top:1px dashed rgba(255,255,255,.1);color:var(--sphx-accent);font-size:.68rem}
+      .sphx[data-type="inox304"]  {--sphx-accent:#5bc8f5}
+      .sphx[data-type="inox316"]  {--sphx-accent:#7fb3f5}
+      .sphx[data-type="inox440"]  {--sphx-accent:#a8c5e0}
+      .sphx[data-type="carbono"]  {--sphx-accent:#f5a623}
+      .sphx[data-type="forjado"]  {--sphx-accent:#d87a3a}
+      .sphx[data-type="tungstenio"]{--sphx-accent:#c8b8ff}
+      .sphx[data-type="plastico"] {--sphx-accent:#6ee7b7}
+      </style>
+      <script>
+      (function(){
+        const BASE='<?php echo esc_js( home_url('/') ); ?>';
+        const TYPES={
+          cromo:{label:'Aço Cromo',norm:'AISI 52100',grau:'G10 → G1000',dureza:'57–66 HRC',img:BASE+'imagens/esferas/esfera-cromo.png',grad:['#ffffff','#cfd5d1','#6b756f','#1a211d'],apps:['Rolamentos','Válvulas','Bombas','Óleo & gás','Aeroespacial','Automotivo'],url:BASE+'produtos/esferas-de-aco/aco-cromo/',min:1,max:127,def:6.35,sizes:[1,1.588,2,3.175,4.763,5,6,6.35,7.938,8,9.525,10,12,12.7,14,15,15.875,16,18,19.05,20,22,25,25.4,28,30,31.75,35,38.1,40,44,50,50.8,55,60,63.5,70,76.2,80,90,101.6,110,120,127]},
+          inox304:{label:'Inox 304',norm:'AISI 304',grau:'G25 → G500',dureza:'25–35 HRC',img:BASE+'imagens/esferas/esfera-cromo.png',grad:['#ffffff','#dce8ef','#6ea0b8','#152030'],apps:['Polimento','Tamboreador','Alimentício','Farmacêutico','Decoração'],url:BASE+'produtos/esferas-de-aco/aco-inox/',min:1,max:101.6,def:6.35,sizes:[1,1.588,2,3.175,4.763,5,6,6.35,7.938,8,9.525,10,12,12.7,14,15,15.875,16,18,19.05,20,22,25,25.4,28,30,31.75,35,38.1,40,44,50,50.8,55,60,63.5,70,76.2,80,90,101.6]},
+          inox316:{label:'Inox 316',norm:'AISI 316',grau:'G25 → G500',dureza:'24–32 HRC',img:BASE+'imagens/esferas/esfera-cromo.png',grad:['#ffffff','#d2e0f0','#4a7aaa','#0e1a2a'],apps:['Marítimo','Químico','Marinha','Offshore','Alimentos ácidos'],url:BASE+'produtos/esferas-de-aco/aco-inox/',min:1,max:101.6,def:6.35,sizes:[1,1.588,2,3.175,4.763,5,6,6.35,7.938,8,9.525,10,12,12.7,14,15,15.875,16,18,19.05,20,22,25,25.4,28,30,31.75,35,38.1,40,44,50,50.8,55,60,63.5,70,76.2,80,90,101.6]},
+          inox440:{label:'Inox 440C',norm:'AISI 440C',grau:'G10 → G500',dureza:'58–65 HRC',img:BASE+'imagens/esferas/esfera-cromo.png',grad:['#ffffff','#d8e0ea','#6a7f95','#101820'],apps:['Rolamentos inox','Alta dureza','Precisão','Instrumentação','Resistência ao desgaste'],url:BASE+'produtos/esferas-de-aco/aco-inox/',min:1,max:101.6,def:6.35,sizes:[1,1.588,2,3.175,4.763,5,6,6.35,7.938,8,9.525,10,12,12.7,14,15,15.875,16,18,19.05,20,22,25,25.4,28,30,31.75,35,38.1,40,44,50,50.8,55,60,63.5,70,76.2,80,90,101.6]},
+          carbono:{label:'Aço Carbono',norm:'AISI 1010–1060',grau:'G100 → G1000',dureza:'50–60 HRC',img:BASE+'imagens/esferas/esfera-cromo.png',grad:['#e8d9b0','#b8a070','#6b5030','#1a1008'],apps:['Moagem','Britagem','Polimento grosso','Tintas','Cimento'],url:BASE+'produtos/esferas-de-aco/aco-carbono/',min:1,max:80,def:6.35,sizes:[1,1.588,2,3.175,4.763,5,6,6.35,7.938,8,9.525,10,12,12.7,14,15,15.875,16,18,19.05,20,22,25,25.4,28,30,31.75,35,38.1,40,44,50,50.8,55,60,63.5,70,76.2,80]},
+          forjado:{label:'Aço Forjado',norm:'C 0,72–0,85% · Mn 0,7–1,2%',grau:'Ø 15 → 150 mm',dureza:'Forjado a quente',img:BASE+'imagens/esferas/esfera-forjada.png',grad:['#e8c9a0','#b88060','#6b4028','#1a0a04'],apps:['Moagem','Britagem','Mineração','Cimento','Corpos moedores'],url:BASE+'produtos/bolas-para-moagem/',min:15,max:150,def:50,sizes:[15,25,25.4,30,31.75,38.1,40,50.8,60,63.5,70,76.2,80,88.9,101.6,120,150]},
+          tungstenio:{label:'Tungstênio',norm:'WC / W',grau:'G25 → G200',dureza:'90+ HRA',img:BASE+'imagens/esferas/esfera-cromo.png',grad:['#e0d8f8','#9888d8','#4a3878','#0e0820'],apps:['Contrapeso','Flow meter','Válvulas HP','Laboratório','Blindagem'],url:BASE+'produtos/esferas-de-aco/esferas-tungstenio/',min:1,max:15.875,def:6.35,sizes:[1,1.588,2,2.381,3.175,4.763,6,6.35,7.938,9.525,12.7,14.288,15.875]},
+          plastico:{label:'Plástico POM',norm:'POM (Poliacetal)',grau:'Sob demanda',dureza:'Shore D 80–88',img:BASE+'imagens/esferas/esfera-plastico.png',grad:['#eafaf0','#a8e8c0','#3ea870','#082818'],apps:['Sem lubrificação','Alimentício','Farmacêutico','Electrónica','Válvulas leves'],url:BASE+'produtos/esferas-de-aco/esferas-plastico/',min:1.588,max:25.4,def:6.35,sizes:[1.588,2,3.175,3.969,4.763,5.556,6,6.35,7.144,7.938,9.525,12.7,14.288,15.875,19.05,25.4]}
+        };
+        const fracs={0.397:'1/64"',0.794:'1/32"',1.588:'1/16"',3.175:'1/8"',4.763:'3/16"',6.35:'1/4"',7.938:'5/16"',9.525:'3/8"',12.7:'1/2"',15.875:'5/8"',19.05:'3/4"',25.4:'1"',31.75:'1-1/4"',38.1:'1-1/2"',50.8:'2"',63.5:'2-1/2"',76.2:'3"',101.6:'4"',127:'5"'};
+        function nearFrac(mm){let best=null,bd=999;Object.keys(fracs).forEach(k=>{let d=Math.abs(k-mm);if(d<bd){bd=d;best=k;}});return bd<1.6?fracs[best]:null;}
+        const INDEX=[];
+        Object.entries(TYPES).forEach(([k,t])=>{INDEX.push({type:k,label:t.label,norm:t.norm,text:t.label+' '+t.norm,url:t.url});t.apps.forEach(a=>INDEX.push({type:k,label:t.label,app:a,text:a+' '+t.label,url:t.url}));});
+        const card=document.getElementById('sphx'),tabs=document.querySelectorAll('.sphx__type'),slider=document.getElementById('sphx-slider'),svgEl=document.getElementById('sphx-svg'),fill=document.getElementById('sphx-fill'),ring=document.getElementById('sphx-ring'),imgEl=document.getElementById('sphx-img'),dimLbl=document.getElementById('sphx-diam-label'),hint=document.getElementById('sphx-hint'),spMat=document.getElementById('sp-mat'),spGrau=document.getElementById('sp-grau'),spDur=document.getElementById('sp-dur'),spDiam=document.getElementById('sp-diam'),chips=document.getElementById('sphx-chips'),search=document.getElementById('sphx-search'),resList=document.getElementById('sphx-results'),sg=[0,1,2,3].map(i=>document.getElementById('sg'+i));
+        let current='cromo',diam=6.35;
+        const sliderMinLbl=document.querySelector('.sphx__slider-min'),sliderMaxLbl=document.querySelector('.sphx__slider-max'),btnPrev=document.getElementById('sphx-prev'),btnNext=document.getElementById('sphx-next');
+        function fmtMm(mm){return mm%1===0?mm.toFixed(0):mm.toFixed(mm<10?3:1).replace('.',',');}
+        function getSizes(){return TYPES[current].sizes;}
+        function stepArrow(dir){const sizes=getSizes();let idx=sizes.findIndex(s=>Math.abs(s-diam)<0.01);if(idx===-1){idx=sizes.findIndex(s=>s>=diam);if(idx===-1)idx=sizes.length-1;}idx=Math.max(0,Math.min(sizes.length-1,idx+dir));diam=sizes[idx];slider.value=diam;updateSphere();updateArrows();}
+        function updateArrows(){const sizes=getSizes();btnPrev.disabled=Math.abs(diam-sizes[0])<0.01;btnNext.disabled=Math.abs(diam-sizes[sizes.length-1])<0.01;}
+        btnPrev.addEventListener('click',()=>stepArrow(-1));
+        btnNext.addEventListener('click',()=>stepArrow(1));
+        function mmToR(mm){const t=TYPES[current];return 18+(mm-t.min)/(t.max-t.min)*62;}
+        function updateGrad(type){const g=TYPES[type].grad;sg[0].setAttribute('stop-color',g[0]);sg[1].setAttribute('stop-color',g[1]);sg[2].setAttribute('stop-color',g[2]);sg[3].setAttribute('stop-color',g[3]);}
+        function updateSphere(){const r=mmToR(diam),cx=130,cy=95;fill.setAttribute('r',r);ring.setAttribute('r',r);fill.setAttribute('cx',cx);fill.setAttribute('cy',cy);ring.setAttribute('cx',cx);ring.setAttribute('cy',cy);const clipC=document.getElementById('sphx-clip-circle');if(clipC){clipC.setAttribute('cx',cx);clipC.setAttribute('cy',cy);clipC.setAttribute('r',r);}imgEl.setAttribute('x',cx-r);imgEl.setAttribute('y',cy-r);imgEl.setAttribute('width',r*2);imgEl.setAttribute('height',r*2);const mmStr=diam%1===0?diam.toFixed(0):diam.toFixed(3).replace('.',',');const frac=nearFrac(diam);dimLbl.textContent='Ø '+mmStr.replace('.',',')+' mm';spDiam.textContent=mmStr.replace('.',',')+' mm'+(frac?' · '+frac:'');hint.textContent=diam<10?'Muito usado em rolamentos e válvulas':diam<30?'Faixa industrial — estoque pronto':diam<70?'Peças grandes — consultar prazo':'Sob encomenda — fale com técnico';const t2=TYPES[current];slider.style.setProperty('--pct',((diam-t2.min)/(t2.max-t2.min)*100).toFixed(1)+'%');}
+        function applyType(type){current=type;const t=TYPES[type];card.setAttribute('data-type',type);tabs.forEach(b=>{const a=b.dataset.type===type;b.classList.toggle('is-active',a);b.setAttribute('aria-selected',a);});updateGrad(type);spMat.textContent=t.norm;spGrau.textContent=t.grau;spDur.textContent=t.dureza;chips.innerHTML='';t.apps.forEach((a,i)=>{const s=document.createElement('span');s.className='sphx__chip';s.textContent=a;s.style.animationDelay=(i*0.04)+'s';chips.appendChild(s);});if(t.img){imgEl.setAttribute('href',t.img);imgEl.style.display='';}else{imgEl.style.display='none';}slider.min=t.min;slider.max=t.max;slider.step=t.max<=10?0.1:0.5;if(diam<t.min||diam>t.max)diam=t.def;slider.value=diam;if(sliderMinLbl)sliderMinLbl.textContent=fmtMm(t.min)+' mm';if(sliderMaxLbl)sliderMaxLbl.textContent=fmtMm(t.max)+' mm';updateSphere();updateArrows();}
+        tabs.forEach(b=>b.addEventListener('click',()=>applyType(b.dataset.type)));
+        slider.addEventListener('input',()=>{diam=parseFloat(slider.value);updateSphere();updateArrows();});
+        search.addEventListener('input',()=>{const q=search.value.trim().toLowerCase();if(!q){resList.innerHTML='';resList.classList.remove('has-results');return;}const hits=INDEX.filter(i=>i.text.toLowerCase().includes(q)).slice(0,6);resList.innerHTML=hits.map(h=>`<li class="sphx__result" tabindex="0" data-type="${h.type}" data-url="${h.url}"><strong>${h.label}</strong>${h.app?' · '+h.app:' · '+h.norm}</li>`).join('');resList.classList.toggle('has-results',hits.length>0);});
+        resList.addEventListener('click',e=>{const li=e.target.closest('.sphx__result');if(!li)return;applyType(li.dataset.type);search.value='';resList.innerHTML='';resList.classList.remove('has-results');});
+        resList.addEventListener('keydown',e=>{if(e.key==='Enter'){const li=e.target.closest('.sphx__result');if(li)li.click();}});
+        applyType('cromo');
+      })();
+      </script>
       </aside>
     </div>
   </section>
