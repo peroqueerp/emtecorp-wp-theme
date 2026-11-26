@@ -1,0 +1,10 @@
+# WordPress
+*.log
+.DS_Store
+Thumbs.db
+
+# ACF JSON (optional — remove this line if you want to track field groups)
+# acf-json/
+
+# Node
+node_modules/
