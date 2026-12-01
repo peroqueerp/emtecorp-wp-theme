@@ -191,17 +191,17 @@ get_header();
 
   <section class="proof" aria-label="Números da Emtecorp">
     <div class="container">
-      <div class="proof__item"><span class="proof__value"><span data-count="<?php echo esc_attr( emt_opt( 'years' ) ); ?>"><?php echo esc_html( emt_opt( 'years' ) ); ?></span><small>+ anos</small></span><span class="proof__label">de mercado, desde 1954</span></div>
-      <div class="proof__item"><span class="proof__value"><span data-count="<?php echo esc_attr( str_replace( ',', '.', emt_opt( 'rating' ) ) ); ?>"><?php echo esc_html( emt_opt( 'rating' ) ); ?></span><span class="stars" aria-label="5 estrelas"><?php echo str_repeat( emt_icon( 'star' ), 5 ); ?></span></span><span class="proof__label"><?php echo esc_html( emt_opt( 'reviews' ) ); ?> avaliações no Google</span></div>
-      <div class="proof__item"><span class="proof__value"><span data-count="1">1</span><small>dia útil</small></span><span class="proof__label">prazo máximo de envio imediato</span></div>
-      <div class="proof__item"><span class="proof__value"><span data-count="100">100</span><small>%</small></span><span class="proof__label">energia solar de geração própria</span></div>
+      <div class="proof__item"><span class="proof__value"><span data-count="100">100</span><small>+ mil</small></span><span class="proof__label">clientes atendidos</span></div>
+      <div class="proof__item"><span class="proof__value"><span data-count="300">300</span><small>ton</small></span><span class="proof__label">estoque de esferas disponível</span></div>
+      <div class="proof__item"><span class="proof__value"><span data-count="5">5</span><small>ton/mês</small></span><span class="proof__label">volume médio de esferas vendidas</span></div>
+      <div class="proof__item"><span class="proof__value"><span data-count="55">55</span><small>mil</small></span><span class="proof__label">indústrias que confiam na Emtecorp</span></div>
     </div>
   </section>
 
 <?php get_template_part( 'template-parts/promo' ); ?>
 
 <!-- ============ PRODUCTS ============ -->
-  <section class="section" id="produtos" aria-labelledby="prod-title">
+  <section class="section section--brand" id="produtos" aria-labelledby="prod-title">
     <div class="container">
       <div class="section-head section-head--split">
         <div>
@@ -339,100 +339,7 @@ get_header();
     </div>
   </section>
 
-  <!-- ============ SEGMENTS ============ -->
-  <section class="section section--white" aria-labelledby="seg-title">
-    <div class="container">
-      <div class="section-head section-head--split">
-        <div>
-          <span class="eyebrow">03 — Segmentos</span>
-          <h2 id="seg-title" style="margin-top:20px">Soluções por mercado, não só por catálogo.</h2>
-        </div>
-        <p>Atendemos indústrias, distribuidores e grandes varejistas com mix e condições pensadas para cada cadeia.</p>
-      </div>
-      <div class="segments">
-        <a class="seg is-active" href="<?php echo esc_url( home_url( '/segmentos/industria' ) ); ?>">
-          <img src="<?php echo esc_url( home_url( '/doutor/uploads/6/categorias/2025/02/categoria-industria-e0992e95b0.webp' ) ); ?>" alt="" loading="lazy">
-          <span class="seg__num">SEG / 01</span>
-          <h3>Indústria</h3>
-          <div class="seg__body"><p>Esferas de inox, cromo e carbono, bolas de moagem e graxas especiais para manutenção e produção.</p><span class="link-arrow">Explorar <svg><use href="#i-arrow"/></svg></span></div>
-        </a>
-        <a class="seg" href="<?php echo esc_url( home_url( '/segmentos/duas-rodas' ) ); ?>">
-          <img src="<?php echo esc_url( home_url( '/doutor/uploads/6/categorias/2025/02/categoria-duas-rodas-8224882e23.webp' ) ); ?>" alt="" loading="lazy">
-          <span class="seg__num">SEG / 02</span>
-          <h3>Duas Rodas</h3>
-          <div class="seg__body"><p>Rolamentos, esferas, movimentos central e de direção, câmaras de ar e kits de relação para bikes e motos.</p><span class="link-arrow">Explorar <svg><use href="#i-arrow"/></svg></span></div>
-        </a>
-        <a class="seg" href="<?php echo esc_url( home_url( '/segmentos/agricola' ) ); ?>">
-          <img src="<?php echo esc_url( home_url( '/doutor/uploads/6/categorias/2025/02/categoria-agricola-3411e08524.webp' ) ); ?>" alt="" loading="lazy">
-          <span class="seg__num">SEG / 03</span>
-          <h3>Agrícola</h3>
-          <div class="seg__body"><p>Rolamentos de aço cromo, correias em V e graxas à base de lítio para máquinas e implementos.</p><span class="link-arrow">Explorar <svg><use href="#i-arrow"/></svg></span></div>
-        </a>
-        <a class="seg" href="<?php echo esc_url( home_url( '/segmentos/autopecas' ) ); ?>">
-          <img src="<?php echo esc_url( home_url( '/doutor/uploads/6/categorias/2025/02/categoria-autopecas-23fbed066f.webp' ) ); ?>" alt="" loading="lazy">
-          <span class="seg__num">SEG / 04</span>
-          <h3>Autopeças</h3>
-          <div class="seg__body"><p>Esferas para homocinética e rolamentos, esferas de tungstênio e de poliacetal (POM) para sistemas automotivos.</p><span class="link-arrow">Explorar <svg><use href="#i-arrow"/></svg></span></div>
-        </a>
-      </div>
-    </div>
-  </section>
-
   <!-- ============ OPERATIONS ============ -->
-  <section class="section" aria-labelledby="ops-title">
-    <div class="container ops">
-      <div class="ops__media reveal">
-        <img src="<?php echo esc_url( home_url( '/imagens/quem-somos.webp' ) ); ?>" alt="Galpão de estoque da Emtecorp em Ribeirão Preto" loading="lazy">
-        <div class="ops__float"><b>Centenas</b><span>de toneladas em estoque, prontas para envio imediato</span></div>
-        <span class="ops__tag"><i></i>Centro de distribuição · Ribeirão Preto/SP</span>
-      </div>
-      <div>
-        <span class="eyebrow">04 — Operação</span>
-        <h2 id="ops-title" style="margin-top:20px;font-size:var(--fs-h2)">Sua produção não para por falta de componente.</h2>
-        <ul class="ops__list">
-          <li class="reveal"><span class="ops__icon"><svg><use href="#i-box"/></svg></span><div><h3>Estoque de verdade</h3><p>Galpão próprio com centenas de toneladas de produtos disponíveis — sem depender de importação para atender seu pedido.</p></div></li>
-          <li class="reveal" style="--d:.05s"><span class="ops__icon"><svg><use href="#i-truck"/></svg></span><div><h3>Envio imediato no mesmo dia</h3><p>A maioria dos pedidos sai no dia do recebimento; o prazo máximo é de 1 dia útil, para todo o Brasil.</p></div></li>
-          <li class="reveal" style="--d:.1s"><span class="ops__icon"><svg><use href="#i-shield"/></svg></span><div><h3>Fornecedores auditados</h3><p>Trabalhamos só com fábricas certificadas, auditadas continuamente — muitas com décadas de relação.</p></div></li>
-          <li class="reveal" style="--d:.15s"><span class="ops__icon"><svg><use href="#i-sun"/></svg></span><div><h3>Operação sustentável</h3><p>Geração própria de energia solar: consumimos apenas a energia que produzimos.</p></div></li>
-        </ul>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ PROCESS ============ -->
-  <section class="section section--white" aria-labelledby="proc-title">
-    <div class="container">
-      <div class="section-head">
-        <span class="eyebrow">05 — Como comprar</span>
-        <h2 id="proc-title">Da especificação à entrega, sem atrito.</h2>
-      </div>
-      <ol class="process">
-        <li class="step reveal"><span class="step__n">01</span><h3>Envie a especificação</h3><p>Material, diâmetro, grau de precisão e volume — pelo formulário ou WhatsApp.</p><span class="step__meta">Formulário · WhatsApp</span></li>
-        <li class="step reveal" style="--d:.08s"><span class="step__n">02</span><h3>Validação técnica</h3><p>Conferimos a aplicação e sugerimos a alternativa de melhor custo-benefício.</p><span class="step__meta">Equipe comercial</span></li>
-        <li class="step reveal" style="--d:.16s"><span class="step__n">03</span><h3>Proposta comercial</h3><p>Preço, prazo e condições de pagamento claros, para revenda ou consumo.</p><span class="step__meta">Retorno ágil</span></li>
-        <li class="step reveal" style="--d:.24s"><span class="step__n">04</span><h3>Envio imediato</h3><p>Separação, embalagem e envio em até 1 dia útil após a confirmação.</p><span class="step__meta">Todo o Brasil</span></li>
-      </ol>
-    </div>
-  </section>
-
-  <!-- ============ BRANDS ============ -->
-  <section class="section" aria-labelledby="brands-title">
-    <div class="container">
-      <div class="section-head section-head--split">
-        <div>
-          <span class="eyebrow">06 — Marcas próprias</span>
-          <h2 id="brands-title" style="margin-top:20px">Qualidade com nome e sobrenome.</h2>
-        </div>
-        <p>Trabalhamos apenas com marcas próprias e garantia de qualidade — controle total da cadeia, do fornecedor à sua bancada.</p>
-      </div>
-      <div class="brands">
-        <article class="brandcard reveal"><div class="brandcard__mark">EMT<small>ESFERAS DE AÇO</small></div><p>A abreviação de Emtecorp e a marca que dá nome às nossas esferas de aço — referência nacional no segmento.</p><div class="chips"><span class="chip chip--light">Cromo</span><span class="chip chip--light">Inox</span><span class="chip chip--light">Carbono</span></div></article>
-        <article class="brandcard reveal" style="--d:.08s"><div class="brandcard__mark">FANN<small>ROLAMENTOS · MOTOPEÇAS</small></div><p>Sinônimo de qualidade no mercado de motopeças e rolamentos, com linha completa de mancais UCP, UCF e UCFL.</p><div class="chips"><span class="chip chip--light">Rolamentos</span><span class="chip chip--light">Mancais</span></div></article>
-        <article class="brandcard reveal" style="--d:.16s"><div class="brandcard__mark">STS PARTS<small>BICICLETAS</small></div><p>Atende lojistas e distribuidores de bicicletas com alta qualidade e preços competitivos.</p><div class="chips"><span class="chip chip--light">Movimentos</span><span class="chip chip--light">Peças</span></div></article>
-      </div>
-    </div>
-  </section>
-
   <!-- ============ REVIEWS ============ -->
   <section class="section section--white" aria-labelledby="rev-title">
     <div class="container reviews">
@@ -472,15 +379,47 @@ get_header();
         </div>
         <p>Tabelas de medidas, tolerâncias e aplicações para baixar e compartilhar com engenharia e suprimentos.</p>
       </div>
-      <div class="catalogs">
-        <a class="catalog reveal" href="<?php echo esc_url( home_url( '/pdf/2026/catalogo-esferas-de-aco-emtecorp-2026.pdf' ) ); ?>" target="_blank" rel="noopener"><span class="catalog__icon">PDF</span><span><strong>Esferas de aço</strong><span>2026 · CROMO · CARBONO · INOX</span></span><svg><use href="#i-download"/></svg></a>
-        <a class="catalog reveal" href="<?php echo esc_url( home_url( '/pdf/2026/portfolio-produtos-emtecorp-2026.pdf' ) ); ?>" target="_blank" rel="noopener"><span class="catalog__icon">PDF</span><span><strong>Portfólio de produtos</strong><span>2026 · TODAS AS LINHAS</span></span><svg><use href="#i-download"/></svg></a>
-        <a class="catalog reveal" href="<?php echo esc_url( home_url( '/pdf/2026/catalogo-rolamentos-industriais-emtecorp-2026.pdf' ) ); ?>" target="_blank" rel="noopener"><span class="catalog__icon">PDF</span><span><strong>Rolamentos industriais</strong><span>2026 · FANN</span></span><svg><use href="#i-download"/></svg></a>
-        <a class="catalog reveal" href="<?php echo esc_url( home_url( '/pdf/2026/catalogo-mancal-emtecorp-2026.pdf' ) ); ?>" target="_blank" rel="noopener"><span class="catalog__icon">PDF</span><span><strong>Mancais de rolamento</strong><span>2026 · UCP · UCF · UCFL</span></span><svg><use href="#i-download"/></svg></a>
-        <a class="catalog reveal" href="<?php echo esc_url( home_url( '/pdf/2026/catalogo-imas-neodimio-emtecorp-2026.pdf' ) ); ?>" target="_blank" rel="noopener"><span class="catalog__icon">PDF</span><span><strong>Ímãs de neodímio</strong><span>2026 · N35 · TABELA DE FORÇA</span></span><svg><use href="#i-download"/></svg></a>
-        <a class="catalog reveal" href="<?php echo esc_url( home_url( '/pdf/2026/catalogo-polimento-emtecorp-2026.pdf' ) ); ?>" target="_blank" rel="noopener"><span class="catalog__icon">PDF</span><span><strong>Polimento</strong><span>2026 · INOX 304 · MÍDIAS</span></span><svg><use href="#i-download"/></svg></a>
-        <a class="catalog reveal" href="<?php echo esc_url( home_url( '/pdf/2026/catalogo-microesferas-de-vidro-emtecorp-2026.pdf' ) ); ?>" target="_blank" rel="noopener"><span class="catalog__icon">PDF</span><span><strong>Microesferas de vidro</strong><span>2026 · JATEAMENTO · VIÁRIO</span></span><svg><use href="#i-download"/></svg></a>
-        <a class="catalog reveal" href="<?php echo esc_url( home_url( '/pdf/2026/catalogo-bolas-moagem-emtecorp-2026.pdf' ) ); ?>" target="_blank" rel="noopener"><span class="catalog__icon">PDF</span><span><strong>Bolas para moagem</strong><span>2026 · AÇO FORJADO</span></span><svg><use href="#i-download"/></svg></a>
+      <div class="cat-grid">
+        <a class="cat-card reveal" href="<?php echo esc_url( home_url( '/pdf/2026/catalogo-esferas-de-aco-emtecorp-2026.pdf' ) ); ?>" target="_blank" rel="noopener">
+          <div class="cat-card__cover"><img src="<?php echo esc_url( home_url( '/imagens/catalogos/capa_ESFERAS_DE_ACO.png' ) ); ?>" alt="" loading="lazy"></div>
+          <div class="cat-card__info"><strong>Esferas de aço</strong><small>CROMO · CARBONO · INOX · TUNGSTÊNIO</small></div>
+          <span class="cat-card__btn"><svg><use href="#i-download"/></svg> Baixar PDF</span>
+        </a>
+        <a class="cat-card reveal" href="<?php echo esc_url( home_url( '/pdf/2026/catalogo-rolamentos-industriais-emtecorp-2026.pdf' ) ); ?>" target="_blank" rel="noopener">
+          <div class="cat-card__cover"><img src="<?php echo esc_url( home_url( '/imagens/catalogos/capa_ROLAMENTOS_INDUSTRIAIS.png' ) ); ?>" alt="" loading="lazy"></div>
+          <div class="cat-card__info"><strong>Rolamentos industriais</strong><small>LINHA FANN</small></div>
+          <span class="cat-card__btn"><svg><use href="#i-download"/></svg> Baixar PDF</span>
+        </a>
+        <a class="cat-card reveal" href="<?php echo esc_url( home_url( '/pdf/2026/catalogo-mancal-emtecorp-2026.pdf' ) ); ?>" target="_blank" rel="noopener">
+          <div class="cat-card__cover"><img src="<?php echo esc_url( home_url( '/imagens/catalogos/capa_MANCAL.png' ) ); ?>" alt="" loading="lazy"></div>
+          <div class="cat-card__info"><strong>Mancais de rolamento</strong><small>UCP · UCF · UCFL</small></div>
+          <span class="cat-card__btn"><svg><use href="#i-download"/></svg> Baixar PDF</span>
+        </a>
+        <a class="cat-card reveal" href="<?php echo esc_url( home_url( '/pdf/2026/catalogo-imas-neodimio-emtecorp-2026.pdf' ) ); ?>" target="_blank" rel="noopener">
+          <div class="cat-card__cover"><img src="<?php echo esc_url( home_url( '/imagens/catalogos/capa_IMAS_NEODIMIO.png' ) ); ?>" alt="" loading="lazy"></div>
+          <div class="cat-card__info"><strong>Ímãs de neodímio</strong><small>N35 · TABELA DE FORÇA</small></div>
+          <span class="cat-card__btn"><svg><use href="#i-download"/></svg> Baixar PDF</span>
+        </a>
+        <a class="cat-card reveal" href="<?php echo esc_url( home_url( '/pdf/2026/catalogo-polimento-emtecorp-2026.pdf' ) ); ?>" target="_blank" rel="noopener">
+          <div class="cat-card__cover"><img src="<?php echo esc_url( home_url( '/imagens/catalogos/capa_POLIMENTO.png' ) ); ?>" alt="" loading="lazy"></div>
+          <div class="cat-card__info"><strong>Polimento</strong><small>INOX 304 · MÍDIAS · SATÉLITES</small></div>
+          <span class="cat-card__btn"><svg><use href="#i-download"/></svg> Baixar PDF</span>
+        </a>
+        <a class="cat-card reveal" href="<?php echo esc_url( home_url( '/pdf/2026/catalogo-microesferas-de-vidro-emtecorp-2026.pdf' ) ); ?>" target="_blank" rel="noopener">
+          <div class="cat-card__cover"><img src="<?php echo esc_url( home_url( '/imagens/catalogos/capa_MICROESFERAS_DE_VIDRO.png' ) ); ?>" alt="" loading="lazy"></div>
+          <div class="cat-card__info"><strong>Microesferas de vidro</strong><small>JATEAMENTO · VIÁRIO</small></div>
+          <span class="cat-card__btn"><svg><use href="#i-download"/></svg> Baixar PDF</span>
+        </a>
+        <a class="cat-card reveal" href="<?php echo esc_url( home_url( '/pdf/2026/catalogo-bolas-moagem-emtecorp-2026.pdf' ) ); ?>" target="_blank" rel="noopener">
+          <div class="cat-card__cover"><img src="<?php echo esc_url( home_url( '/imagens/catalogos/capa_BOLAS_MOAGEM.png' ) ); ?>" alt="" loading="lazy"></div>
+          <div class="cat-card__info"><strong>Bolas para moagem</strong><small>AÇO FORJADO · 15 A 150 MM</small></div>
+          <span class="cat-card__btn"><svg><use href="#i-download"/></svg> Baixar PDF</span>
+        </a>
+        <a class="cat-card reveal" href="<?php echo esc_url( home_url( '/pdf/2026/catalogo-esferas-de-vidro-emtecorp-2026.pdf' ) ); ?>" target="_blank" rel="noopener">
+          <div class="cat-card__cover"><img src="<?php echo esc_url( home_url( '/imagens/catalogos/capa_ESFERAS_DE_VIDRO.png' ) ); ?>" alt="" loading="lazy"></div>
+          <div class="cat-card__info"><strong>Esferas de vidro</strong><small>MACIÇAS · 1,5 A 5 MM</small></div>
+          <span class="cat-card__btn"><svg><use href="#i-download"/></svg> Baixar PDF</span>
+        </a>
       </div>
       <a class="link-arrow" href="<?php echo esc_url( home_url( '/catalogos' ) ); ?>" style="margin-top:28px">Ver os 13 catálogos 2026 <svg><use href="#i-arrow"/></svg></a>
     </div>

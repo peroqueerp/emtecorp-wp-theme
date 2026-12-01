@@ -15,7 +15,7 @@
   <div class="container">
     <div class="posts posts--grid">
       <?php if (have_posts()) : while (have_posts()) : the_post();
-        $thumb = get_the_post_thumbnail_url(get_the_ID(), 'blog-thumb');
+        $thumb = get_the_post_thumbnail_url(get_the_ID(), 'large');
         $cats  = get_the_category();
       ?>
         <a class="post reveal" href="<?php the_permalink(); ?>">

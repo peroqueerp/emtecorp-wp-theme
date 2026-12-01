@@ -17,7 +17,7 @@
   </div>
 </section>
 
-<section class="section" id="lista">
+<section class="section section--brand" id="lista">
   <div class="container">
     <div class="mcards mcards--2">
       <?php
